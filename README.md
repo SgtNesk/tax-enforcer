@@ -1,42 +1,35 @@
-# Tax Enforce
-
-Progetto per la gestione dei verbali fiscali con integrazione AI e autenticazione (incluso SPID).
-
-## Struttura del Progetto
-
-- **src/**: contiene il codice sorgente.
-- **tests/**: contiene i test unitari.
-- **Dockerfile**: per containerizzare l'applicazione.
-- **requirements.txt**: dipendenze del progetto.
-
-## Istruzioni
-
-1. **Ambiente Virtuale:**
-   ```bash
-   python3 -m venv venv
-   source venv/bin/activate
 # ⚖️ Tax Enforcer – AI-Based Real-Time Ticketing System
-=====================================================================================
-**Tax Enforcer** è una piattaforma visionaria che automatizza l'intero ciclo di vita delle sanzioni amministrative, dall’acquisizione foto (es. autovelox) all’emissione e notifica del verbale digitale, con l'obiettivo di eliminare burocrazia, frodi e ritardi.
 
-> 📸 Foto → 🧠 AI → 🚗 Targa → 👤 Utente → 📄 Verbale → 🛰️ Notifica → 💬 Gestione intelligente (sconti, rate, contestazioni)
+[![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://www.docker.com/)
+[![License](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
+[![Status](https://img.shields.io/badge/Status-Experimental%20PoC-orange?style=for-the-badge)]()
 
-### 🎯 Obiettivo
-
-- Combattere inefficienze e manovre scorrette nei sistemi sanzionatori
-- Dare piena visibilità al cittadino, in tempo reale
-- Ridurre le tariffe esagerate dovute a ritardi e interessi occulti
-- Sostituire gli umani con algoritmi imparziali per gestione delle multe
-
-### 🧩 Componenti chiave
-
-- OCR targhe da foto
-- Backend AI per riconoscimento e generazione verbali
-- Sistema di notifica diretta su dashboard personale
-- Integrazione SPID per autenticazione utente
-- Decision engine AI per appello/rateizzazione/sconto automatico
+> **Tax Enforcer** è una piattaforma visionaria che automatizza l'intero ciclo di vita delle sanzioni amministrative, dall’acquisizione dell'immagine (es. autovelox) all’emissione e notifica del verbale digitale, con l'obiettivo di eliminare burocrazia, frodi e ritardi.
 
 ---
 
-> 🚀 In sviluppo sperimentale – Per ora solo struttura e idea.  
-> ⚠️ L’obiettivo a lungo termine è **scalare a livello istituzionale o open-governance.**
+## 🏗️ Architettura del Sistema
+
+Il flusso di lavoro è progettato per essere trasparente, automatico e centrato sull'utente.
+
+```mermaid
+graph TD
+    A[📸 Acquisizione Foto / Feed Esterno] -->|Immagine| B(🧠 Modulo OCR / Riconoscimento Targa)
+    B -->|Stringa Targa| C{⚙️ AI Decision Engine}
+    C -->|Validazione| D[👤 Lookup Database Utenti]
+    D -->|Identificazione| E[🔐 Autenticazione SPID / CIE]
+    E -->|Conferma Identità| F[📄 Generazione Verbale Digitale]
+    F -->|Push / Email| G[🛰️ Dashboard Cittadino Real-Time]
+    G --> H{💬 Gestione Esito}
+    H -->|Opzione 1| I[✅ Pagamento Immediato con Scoop]
+    H -->|Opzione 2| J[📅 Richiesta Rateizzazione]
+    H -->|Opzione 3| K[⚖️ Avvio Contestazione Assistita]
+
+    classDef input fill:#f9f,stroke:#333,stroke-width:2px;
+    classDef ai fill:#bbf,stroke:#333,stroke-width:2px;
+    classDef user fill:#bfb,stroke:#333,stroke-width:2px;
+    
+    class A input;
+    class C ai;
+    class G user;
